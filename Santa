@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тайный Санта</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f0fff0; }
+        input, button { padding: 10px; margin: 10px; font-size: 16px; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Тайный Санта 🎁</h1>
+    
+    <input type="text" id="nameInput" placeholder="Аты-жөніңіз">
+    <button onclick="addName()">Қосу</button>
+    
+    <h3>Қатысушылар:</h3>
+    <ul id="participants"></ul>
+    
+    <button onclick="draw()">Жеребе жасау</button>
+    <h2 id="result"></h2>
+
+    <script>
+        const participants = [];
+        function addName() {
+            const input = document.getElementById('nameInput');
+            const name = input.value.trim();
+            if(name) {
+                participants.push(name);
+                const li = document.createElement('li');
+                li.textContent = name;
+                document.getElementById('participants').appendChild(li);
+                input.value = '';
+            }
+        }
+
+        function draw() {
+            if(participants.length < 2) {
+                alert('Кемінде 2 қатысушы қажет!');
+                return;
+            }
+            const givers = [...participants];
+            const receivers = [...participants];
+            const pairs = [];
+            givers.forEach(giver => {
+                let possible = receivers.filter(r => r !== giver);
+                let receiver = possible[Math.floor(Math.random() * possible.length)];
+                pairs.push(`${giver} → ${receiver}`);
+                receivers.splice(receivers.indexOf(receiver), 1);
+            });
+            document.getElementById('result').innerHTML = pairs.join('<br>');
+        }
+    </script>
+</body>
+</html>
