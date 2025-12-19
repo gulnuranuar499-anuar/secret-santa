@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Тайный Санта</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #14532d, #052e1a);
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:5px;
+  text-shadow:0 0 10px rgba(255,255,255,0.3);
+}
+
+p{
+  font-size:15px;
+  opacity:0.9;
+  margin-bottom:25px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  max-width:360px;
+  margin:auto;
+}
+
+.box{
+  height:105px;
+  background:linear-gradient(145deg,#c1121f,#9b0d18);
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  cursor:pointer;
+  box-shadow:0 8px 15px rgba(0,0,0,0.3);
+  transition:0.25s;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 5px rgba(255,255,255,0.2);}
+  to{box-shadow:0 0 15px rgba(255,255,255,0.4);}
+}
+
+.box:active{
+  transform:scale(0.94);
+}
+
+.opened{
+  background:linear-gradient(145deg,#2a9d8f,#1f7a6d);
+  font-size:17px;
+  animation:none;
+  cursor:default;
+}
+
+footer{
+  margin-top:28px;
+  font-size:12px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎅 Тайный Санта</h1>
+<p>Қорапты таңда — кімге сыйлық бересің соны біл 🎁</p>
+
+<div class="grid" id="grid"></div>
+
+<footer>🎄 Жаңа жыл құтты болсын!</footer>
+
+<script>
+let names=[
+"Гулнур","Толеген","Толкын","Бекзат",
+"Нуриддин","Шолпан","Шерхан",
+"Еламан","Нурдаулет"
+];
+
+const grid=document.getElementById("grid");
+
+for(let i=0;i<9;i++){
+  const box=document.createElement("div");
+  box.className="box";
+  box.innerText="🎁";
+
+  box.onclick=()=>{
+    if(box.classList.contains("opened")||names.length===0)return;
+
+    const index=Math.floor(Math.random()*names.length);
+    const name=names.splice(index,1)[0];
+
+    box.innerText=name;
+    box.classList.add("opened");
+
+    if(names.length===0){
+      setTimeout(()=>{
+        alert("🎄 Барлық Санта өз адамын тапты! 🎉");
+      },400);
+    }
+  };
+
+  grid.appendChild(box);
+}
+</script>
+
+</body>
+</html>
